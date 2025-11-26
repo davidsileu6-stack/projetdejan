@@ -1,0 +1,294 @@
+/* --- VARIABLES & RESET --- */
+:root {
+    --bg-deep: #0b0d17;       /* Noir bleuté profond (Cosmos) */
+    --bg-card: rgba(255, 255, 255, 0.05); /* Verre très subtil */
+    --text-main: #e0e0e0;     /* Blanc cassé pour le texte (moins agressif) */
+    --gold: #d4af37;          /* Or élégant */
+    --gold-hover: #f1c40f;    /* Or plus vif au survol */
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- TYPOGRAPHIE --- */
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+.gold-text { color: var(--gold); }
+.italic { font-style: italic; }
+
+/* --- NAVBAR --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    z-index: 1000;
+    transition: 0.4s ease;
+}
+
+.navbar.scrolled {
+    background: rgba(11, 13, 23, 0.95);
+    padding: 15px 5%;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-family: var(--font-heading);
+    letter-spacing: 1px;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.btn-nav {
+    border: 1px solid var(--gold);
+    padding: 8px 20px;
+    border-radius: 50px;
+}
+
+.btn-nav:hover { background: var(--gold); color: #000 !important; }
+
+/* --- HERO SECTION --- */
+.hero {
+    height: 100vh;
+    width: 100%;
+    background: url('https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=2094&auto=format&fit=crop') no-repeat center center/cover;
+    /* Image de nébuleuse/étoiles pour l'effet Quantum */
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle, rgba(11,13,23,0.3) 0%, rgba(11,13,23,0.9) 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px;
+    animation: fadeIn 1.5s ease-out;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    font-weight: 300;
+}
+
+/* BOUTONS */
+.hero-btns { display: flex; gap: 20px; justify-content: center; }
+
+.btn-gold {
+    padding: 15px 40px;
+    background: var(--gold);
+    color: #0b0d17;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-gold:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+    background: var(--gold-hover);
+}
+
+.btn-outline {
+    padding: 15px 40px;
+    border: 1px solid #fff;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+.btn-outline:hover { background: #fff; color: #0b0d17; }
+
+/* --- SECTIONS GÉNÉRALES --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 20px;
+}
+
+.section-title {
+    font-size: 3rem;
+    text-align: center;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    text-align: center;
+    margin-bottom: 60px;
+    opacity: 0.8;
+}
+
+/* --- CARDS (GLASSMORPHISM) --- */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.glass-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--gold);
+}
+
+.icon-gold {
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.glass-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+/* --- SPLIT SECTION --- */
+.section-split {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.image-box, .text-box {
+    flex: 1;
+    min-width: 500px;
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    min-height: 500px;
+}
+
+.text-box {
+    padding: 80px;
+    background: #121420; /* Légèrement plus clair que le fond */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.text-box h2 {
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.text-box p { margin-bottom: 20px; opacity: 0.9; }
+
+.btn-text {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+/* --- FOOTER --- */
+footer {
+    background: #000;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.socials {
+    margin: 30px 0;
+}
+
+.socials a {
+    color: #fff;
+    margin: 0 15px;
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+
+.socials a:hover { color: var(--gold); }
+
+.copyright { font-size: 0.8rem; opacity: 0.5; }
+
+/* --- ANIMATIONS --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .nav-links { display: none; } /* Version mobile simplifiée */
+    .hero h1 { font-size: 2.5rem; }
+    .hero-btns { flex-direction: column; }
+    .image-box, .text-box { min-width: 100%; }
+    .text-box { padding: 40px; }
+}
